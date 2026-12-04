@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0918">
+  <title>Star Catcher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game-heading">
+      <div class="game-emblem" aria-hidden="true">
+        <span class="spark"></span>
+      </div>
+      <div>
+        <h1>Star <span>Catcher</span></h1>
+        <p>Catch stars. Dodge meteors.</p>
+      </div>
+    </header>
+
+    <section class="game-panel" aria-label="Star Catcher game">
+      <div class="hud">
+        <div class="counter">
+          <span class="counter-label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="counter counter-best">
+          <span class="counter-label">Best</span>
+          <strong id="best-score">0</strong>
+        </div>
+        <div class="shields">
+          <span class="counter-label">Shields</span>
+          <div class="shield-icons" aria-hidden="true">
+            <span class="shield"></span>
+            <span class="shield"></span>
+            <span class="shield"></span>
+          </div>
+          <span id="shield-status" class="sr-only" role="status">3 shields remaining</span>
+        </div>
+      </div>
+
+      <div id="arena" class="arena" role="region" aria-label="Playfield" aria-describedby="controls-help" tabindex="-1">
+        <div class="planet" aria-hidden="true"></div>
+        <canvas id="playfield" aria-hidden="true"></canvas>
+        <div id="round-overlay" class="round-overlay">
+          <div class="round-card">
+            <div class="round-emblem" aria-hidden="true">
+              <span class="spark"></span>
+            </div>
+            <h2 id="round-title">Ready to launch?</h2>
+            <p id="round-message">Three meteor hits end the run.</p>
+            <button id="round-button" class="round-button" type="button">Start Game</button>
+          </div>
+        </div>
+        <noscript><p class="noscript-message">Enable JavaScript to play Star Catcher.</p></noscript>
+      </div>
+
+      <div class="controls">
+        <p id="controls-help" class="keyboard-hint">
+          <span class="keycaps" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>
+          <span>Use the arrow keys to steer</span>
+        </p>
+        <div class="steering" role="group" aria-label="Touch steering">
+          <button id="move-left" class="steer-button" type="button" aria-label="Move left" disabled>Left</button>
+          <button id="move-right" class="steer-button" type="button" aria-label="Move right" disabled>Right</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
